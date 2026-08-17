@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Present Perfect (2) — just, already, yet; for and since</title>
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/rubik@5.1.0/700.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/rubik@5.1.0/800.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/rubik@5.1.0/900.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5.1.0/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5.1.0/700.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5.1.0/800.css" rel="stylesheet">
+<style>
+:root{
+  --outline:#1E3A5F; --bg:#FFF8EE; --card:#FFFFFF;
+  --blue:#2D9CDB; --yellow:#FFC93C; --coral:#FF6B6B; --green:#27AE60;
+  --purple:#9B51E0; --pink:#FF7AB6; --orange:#F2994A; --muted:#5B7290;
+  --disp:'Rubik',sans-serif; --body:'Nunito',sans-serif;
+  --shadow:0 10px 0 rgba(30,58,95,.14); --radius:26px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--bg);color:var(--outline);line-height:1.7;font-size:20px;overflow-x:hidden;
+  background-image:radial-gradient(rgba(242,153,74,.10) 2px,transparent 2px);background-size:30px 30px}
+::selection{background:var(--yellow)}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--orange);border-radius:6px}
+
+.progress-bar{position:fixed;top:0;left:0;width:100%;height:8px;background:#FDE4C4;z-index:100}
+.progress-fill{height:100%;width:0%;transition:width .6s cubic-bezier(.4,0,.2,1);border-radius:0 4px 4px 0;
+  background:repeating-linear-gradient(45deg,var(--orange) 0 14px,var(--yellow) 14px 28px,var(--coral) 28px 42px)}
+
+.nav{position:fixed;top:8px;left:0;width:100%;z-index:99;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);
+  padding:10px 26px;display:flex;justify-content:space-between;align-items:center;gap:14px;
+  border-bottom:3px solid var(--outline)}
+.nav-title{font-family:var(--disp);font-weight:900;font-size:1.3rem;color:var(--orange);white-space:nowrap}
+.nav-score{background:var(--yellow);border:3px solid var(--outline);border-radius:50px;padding:7px 20px;
+  font-family:var(--disp);font-weight:800;font-size:1.05rem;box-shadow:0 4px 0 rgba(30,58,95,.2);white-space:nowrap}
+.nav-score.pop{animation:pop .45s ease}
+@keyframes pop{40%{transform:scale(1.2) rotate(-4deg)}}
+
+.tabs-wrap{position:fixed;top:62px;left:0;width:100%;z-index:98;background:rgba(255,255,255,.96);
+  border-bottom:3px solid var(--outline);box-shadow:0 4px 0 rgba(30,58,95,.08);overflow-x:auto}
+.tabs{display:flex;max-width:1200px;margin:0 auto;padding:0 10px;gap:6px;min-width:max-content}
+.tab{font-family:var(--disp);font-weight:800;font-size:.95rem;padding:12px 18px;border:3px solid var(--outline);
+  border-radius:14px 14px 0 0;background:#fff;color:var(--muted);cursor:pointer;white-space:nowrap;
+  transition:all .25s;border-bottom:none;position:relative;top:3px}
+.tab:hover{background:#FFF4E6;color:var(--orange)}
+.tab.on{background:var(--yellow);color:var(--outline);transform:translateY(-2px)}
+.tab.done{background:#E8F8EE;color:var(--green)}
+.tab .t-num{display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;
+  background:var(--outline);color:#fff;font-size:.75rem;margin-right:6px;vertical-align:middle}
+.tab.on .t-num{background:var(--coral)}
+.tab.done .t-num{background:var(--green)}
+
+.hero{margin-top:130px;padding:60px 20px 50px;text-align:center;position:relative;overflow:hidden;
+  background:linear-gradient(170deg,#FFF4E6 0%,#FFF8DC 55%,#FFE9EE 100%)}
+.hero-content{position:relative;z-index:1;max-width:980px;margin:0 auto}
+.hero-badge{display:inline-block;background:#fff;border:3px dashed var(--orange);color:var(--orange);font-weight:800;
+  padding:8px 24px;border-radius:50px;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:20px}
+.hero h1{font-family:var(--disp);font-weight:900;font-size:clamp(2.4rem,6.5vw,4.2rem);line-height:1.1;margin-bottom:14px;color:var(--outline)}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero .subtitle{font-size:clamp(1.15rem,2.4vw,1.6rem);color:var(--muted);margin-bottom:28px;font-weight:700}
+.hero-img{max-width:640px;width:94%;border-radius:var(--radius);border:4px solid var(--outline);
+  box-shadow:var(--shadow);margin-bottom:28px;transition:transform .5s ease}
+.hero-img:hover{transform:rotate(-1.5deg) scale(1.02)}
+.hero-stats{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:32px}
+.stat-chip{background:#fff;border:3px solid var(--outline);border-radius:50px;padding:10px 22px;font-weight:800;
+  font-size:1.05rem;box-shadow:0 4px 0 rgba(30,58,95,.15)}
+.stat-chip b{color:var(--coral)}
+.btn{display:inline-flex;align-items:center;gap:12px;border:3px solid var(--outline);border-radius:50px;font-family:var(--disp);
+  font-weight:800;cursor:pointer;transition:transform .2s,box-shadow .2s;font-size:1.3rem;box-shadow:0 6px 0 rgba(30,58,95,.25)}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 rgba(30,58,95,.25)}
+.btn-start{background:var(--yellow);color:var(--outline);padding:20px 52px}
+.btn-start:hover{transform:translateY(-3px);box-shadow:0 9px 0 rgba(30,58,95,.25)}
+.btn-next{background:var(--green);color:#fff;padding:18px 46px}
+.btn-next:hover{transform:translateY(-3px)}
+.btn-check{background:var(--orange);color:#fff;padding:16px 40px;font-size:1.2rem;margin-top:20px}
+.btn-check:hover{transform:translateY(-2px)}
+
+.ticker{background:var(--outline);color:#fff;overflow:hidden;padding:14px 0;border-top:3px solid var(--outline);border-bottom:3px solid var(--outline)}
+.ticker-track{display:flex;gap:36px;width:max-content;animation:tick 30s linear infinite;font-family:var(--disp);font-weight:800;font-size:1.15rem;letter-spacing:.05em}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+.ticker-track em{font-style:normal;color:var(--yellow)}
+
+.section{display:none;max-width:1100px;margin:0 auto;padding:56px 24px 90px;animation:fadeIn .5s ease}
+.section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.section-header{text-align:center;margin-bottom:46px}
+.section-number{display:inline-flex;align-items:center;justify-content:center;width:76px;height:76px;border-radius:24px;
+  background:var(--yellow);border:4px solid var(--outline);font-family:var(--disp);font-size:2.1rem;font-weight:900;
+  margin-bottom:18px;box-shadow:0 6px 0 rgba(30,58,95,.2);transform:rotate(-4deg)}
+.mask{overflow:hidden}
+.mask>span{display:block;transform:translateY(110%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.section-header.in .mask>span{transform:none}
+.section-header h2{font-family:var(--disp);font-weight:900;font-size:clamp(2rem,5vw,3.1rem);margin-bottom:10px}
+.section-header p{color:var(--muted);font-size:1.35rem;font-weight:700}
+.section-illustration{max-width:760px;width:96%;border-radius:var(--radius);border:4px solid var(--outline);
+  box-shadow:var(--shadow);margin:28px auto;display:block}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+
+.theory-card{background:var(--card);border:4px solid var(--outline);border-radius:var(--radius);padding:36px;
+  margin-bottom:30px;box-shadow:var(--shadow);transition:transform .3s}
+.theory-card:hover{transform:translateY(-4px)}
+.theory-card h3{font-family:var(--disp);font-weight:900;font-size:1.7rem;margin-bottom:16px}
+.theory-card p{color:var(--muted);margin-bottom:14px;font-size:1.3rem;font-weight:700}
+.theory-card p b{color:var(--outline)}
+.tc-blue h3{color:var(--blue)}.tc-green h3{color:var(--green)}.tc-coral h3{color:var(--coral)}
+.tc-purple h3{color:var(--purple)}.tc-orange h3{color:var(--orange)}.tc-pink h3{color:var(--pink)}
+
+.big-example{background:#FFF8EE;border:3px dashed var(--orange);border-radius:18px;padding:20px 26px;margin:16px 0;font-size:1.45rem;font-weight:800;display:flex;gap:18px;align-items:center}
+.big-example .ex-img{width:110px;height:110px;border-radius:16px;border:3px solid var(--outline);object-fit:cover;flex-shrink:0}
+.big-example .ex-text{flex:1}
+.big-example .tr{display:block;color:var(--muted);font-size:1.15rem;font-weight:700;font-style:italic;margin-top:4px}
+.big-example b{color:var(--orange)}
+.big-example b.blue-b{color:var(--blue)}
+.big-example b.green-b{color:var(--green)}
+.big-example b.purple-b{color:var(--purple)}
+
+.word-card{display:inline-flex;align-items:center;gap:14px;padding:14px 22px;border-radius:18px;border:4px solid var(--outline);
+  margin:8px;font-weight:800;font-size:1.3rem;box-shadow:0 5px 0 rgba(30,58,95,.2);transition:transform .25s}
+.word-card:hover{transform:translateY(-4px) rotate(-2deg)}
+.word-card.just{background:#E8F8EE;color:var(--green)}
+.word-card.already{background:#FFF4E6;color:var(--orange)}
+.word-card.yet{background:#FFE9EE;color:var(--coral)}
+.word-card.for{background:#E8F0FF;color:var(--blue)}
+.word-card.since{background:#F5F0FF;color:var(--purple)}
+
+.formula{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin:26px 0;font-family:var(--disp);font-weight:900;font-size:clamp(1.4rem,3.5vw,2.2rem)}
+.f-block{padding:18px 30px;border-radius:20px;border:4px solid var(--outline);box-shadow:0 7px 0 rgba(30,58,95,.2);transform:rotate(-2deg)}
+.f-block small{display:block;font-size:1rem;font-weight:800;opacity:.75;font-family:var(--body)}
+.f-just{background:var(--green);color:#fff}
+.f-already{background:var(--orange);color:#fff;transform:rotate(2deg)}
+.f-yet{background:var(--coral);color:#fff}
+.f-plus{font-size:2.4rem}
+
+.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:26px 0}
+.form-col{border:4px solid var(--outline);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);background:#fff}
+.form-col h4{font-family:var(--disp);font-weight:900;font-size:1.25rem;padding:14px;text-align:center;color:#fff}
+.form-col.pos h4{background:var(--green)}.form-col.neg h4{background:var(--coral)}.form-col.ques h4{background:var(--purple)}
+.form-col .fc-body{padding:20px;font-size:1.2rem;font-weight:700}
+.form-col .fc-body p{margin:10px 0}
+.form-col .fc-body b{color:var(--orange)}
+.form-col .fc-body .tr{display:block;color:var(--muted);font-size:1rem;font-style:italic}
+
+.flip-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin:30px 0}
+.flip{perspective:1200px;cursor:pointer;min-height:260px}
+.flip-inner{position:relative;min-height:260px;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.4,0,.2,1)}
+.flip.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:12px;padding:24px;border-radius:24px;border:4px solid var(--outline);text-align:center}
+.flip-front{background:#fff;box-shadow:var(--shadow);font-size:1.35rem;font-weight:800}
+.flip-front .flip-img{width:120px;height:120px;border-radius:16px;border:3px solid var(--outline);object-fit:cover}
+.flip-front small{font-size:1rem;color:var(--muted);font-weight:700}
+.flip-back{background:var(--green);color:#fff;transform:rotateY(180deg);font-size:1.35rem;font-weight:800}
+.flip-back small{font-size:1rem;opacity:.85;text-transform:uppercase;letter-spacing:.06em}
+
+.timeline{background:#fff;border:4px solid var(--outline);border-radius:var(--radius);padding:30px;margin:26px 0;box-shadow:var(--shadow);position:relative}
+.timeline-line{height:8px;background:linear-gradient(90deg,var(--blue),var(--purple));border-radius:4px;margin:40px 20px 20px;position:relative}
+.timeline-point{position:absolute;top:-30px;transform:translateX(-50%);text-align:center;font-family:var(--disp);font-weight:900;font-size:1.1rem}
+.timeline-point .dot{width:22px;height:22px;border-radius:50%;border:4px solid var(--outline);margin:0 auto 6px}
+.timeline-point.for-p .dot{background:var(--blue)}
+.timeline-point.since-p .dot{background:var(--purple)}
+.timeline-labels{display:flex;justify-content:space-between;margin-top:10px;font-weight:800;color:var(--muted)}
+
+.game-card{background:#fff;border:4px solid var(--outline);border-radius:var(--radius);padding:34px;margin:30px 0;box-shadow:var(--shadow)}
+.game-card h3{font-family:var(--disp);font-weight:900;font-size:1.6rem;margin-bottom:10px}
+.game-card .g-instr{color:var(--muted);font-size:1.15rem;font-weight:700;margin-bottom:20px}
+.hh-word{font-family:var(--disp);font-weight:900;font-size:clamp(1.8rem,5vw,2.8rem);text-align:center;margin:24px 0;
+  padding:20px;border-radius:22px;background:#FFF8EE;border:3px dashed var(--orange);transition:all .3s}
+.hh-word.good{background:#E8F8EE;border-color:var(--green);color:var(--green)}
+.hh-word.bad{background:#FFEDED;border-color:var(--coral);color:var(--coral);animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-5px)}}
+.hh-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.hh-btns .btn{font-size:1.3rem;padding:16px 36px}
+.btn-just{background:var(--green);color:#fff}
+.btn-already{background:var(--orange);color:#fff}
+.btn-yet{background:var(--coral);color:#fff}
+.btn-for{background:var(--blue);color:#fff}
+.btn-since{background:var(--purple);color:#fff}
+.g-status{text-align:center;margin-top:18px;font-weight:800;font-size:1.2rem;color:var(--muted)}
+
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.gchip{display:block;width:100%;margin:10px 0;padding:16px 20px;border-radius:16px;border:3px solid var(--outline);
+  background:#fff;font-family:var(--body);font-weight:800;font-size:1.25rem;cursor:pointer;transition:all .2s;box-shadow:0 4px 0 rgba(30,58,95,.15)}
+.gchip:hover{transform:translateY(-3px)}
+.gchip.picked{background:var(--yellow);transform:scale(1.04)}
+.gchip.done{background:#E8F8EE;border-color:var(--green);color:var(--green);opacity:.6;pointer-events:none}
+.gchip.shake{animation:shake .4s}
+.chip-left{background:#FFF4E6;text-align:left}
+.chip-right{background:#F5F0FF;text-align:left}
+
+.exercise-card{background:#fff;border:4px solid var(--outline);border-radius:var(--radius);padding:36px;margin-bottom:32px;box-shadow:var(--shadow)}
+.exercise-card h3{font-family:var(--disp);font-weight:900;font-size:1.6rem;margin-bottom:18px;color:var(--orange)}
+.ex-inner{background:#FFF8EE;border-radius:20px;padding:26px;margin-bottom:20px;border:3px dashed #FDE4C4}
+.ex-instr{font-size:1.2rem;color:var(--muted);font-weight:700;margin-bottom:18px}
+.sentence-exercise{margin:16px 0;padding:20px 22px;background:#fff;border-radius:18px;border:3px solid #FDE4C4;transition:all .3s;font-size:1.3rem;font-weight:700}
+.sentence-exercise:hover{transform:translateX(5px)}
+.sentence-exercise.correct{border-color:var(--green);background:#F0FFF6}
+.sentence-exercise.wrong{border-color:var(--coral);background:#FFF5F5}
+.sentence-exercise b.ok{color:var(--green)}
+.blank-input{border:none;border-bottom:3px dashed var(--orange);background:transparent;padding:6px 14px;font-size:1.2rem;
+  font-family:var(--body);color:var(--orange);font-weight:800;width:230px;outline:none;text-align:center;border-radius:8px 8px 0 0}
+.blank-input:focus{border-bottom-color:var(--pink);background:#FFF9F0}
+.blank-input.correct-input{border-bottom:3px solid var(--green);color:var(--green)}
+.blank-input.wrong-input{border-bottom:3px solid var(--coral);color:var(--coral)}
+
+.feedback{margin-top:22px;padding:20px 26px;border-radius:18px;font-weight:800;display:none;animation:fadeIn .3s;font-size:1.25rem;border:3px solid}
+.feedback.show{display:block}
+.feedback.success{background:#F0FFF6;color:var(--green);border-color:var(--green)}
+.feedback.info{background:#FFF8EE;color:var(--orange);border-color:var(--orange)}
+
+.chat{display:flex;flex-direction:column;gap:16px}
+.bubble{max-width:92%;padding:18px 24px;border-radius:22px;border:3px solid;font-size:1.25rem;font-weight:700;line-height:2}
+.bubble .who{display:block;font-family:var(--disp);font-weight:900;font-size:1rem;margin-bottom:6px}
+.bubble.vicky{align-self:flex-start;background:#FFE9EE;border-color:var(--coral);border-bottom-left-radius:6px}
+.bubble.vicky .who{color:var(--coral)}
+.bubble.rachel{align-self:flex-end;background:#FFF4E6;border-color:var(--orange);border-bottom-right-radius:6px}
+.bubble.rachel .who{color:var(--orange)}
+.bubble .blank-input{width:220px}
+
+.results-card{background:#fff;border:4px solid var(--outline);border-radius:var(--radius);padding:54px;box-shadow:var(--shadow);max-width:720px;margin:0 auto;text-align:center}
+.results-emoji{font-size:5.4rem;margin-bottom:14px;animation:floaty 4s ease-in-out infinite}
+@keyframes floaty{50%{transform:translateY(-28px) rotate(8deg)}}
+.results-card h2{font-family:var(--disp);font-weight:900;font-size:2.6rem}
+.results-score{font-family:var(--disp);font-weight:900;font-size:3.8rem;margin:20px 0;color:var(--orange)}
+.results-stars{font-size:2.8rem;margin:16px 0;letter-spacing:8px}
+.results-details{color:var(--muted);font-size:1.35rem;font-weight:700;margin-bottom:30px}
+.btn-restart{background:var(--yellow);color:var(--outline);padding:18px 46px}
+.btn-restart:hover{transform:translateY(-3px)}
+.confetti-piece{position:fixed;top:-24px;width:13px;height:17px;z-index:200;pointer-events:none;animation:confFall linear forwards}
+@keyframes confFall{to{transform:translateY(110vh) rotate(720deg)}}
+
+.center{text-align:center;margin-top:30px}
+footer{text-align:center;padding:36px 20px 46px;color:var(--muted);font-weight:800}
+footer b{color:var(--orange)}
+
+@media (max-width:860px){
+  .form-grid{grid-template-columns:1fr}
+  .flip-grid,.match-cols{grid-template-columns:1fr}
+  .tabs{padding:0 6px}
+  .tab{font-size:.85rem;padding:10px 14px}
+  body{font-size:18px}
+  .theory-card,.game-card,.exercise-card{padding:24px}
+  .blank-input{width:170px}
+  .bubble .blank-input{width:150px}
+  .big-example{flex-direction:column;text-align:center}
+  .big-example .ex-img{width:120px;height:120px}
+}
+@media (max-width:480px){
+  .nav{padding:10px 14px}.nav-title{font-size:1.05rem}.nav-score{font-size:.9rem;padding:5px 14px}
+  .blank-input{width:130px;font-size:1.05rem}
+  .tab .t-num{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .ticker-track{animation:none;flex-wrap:wrap;width:auto}
+  .rv{opacity:1;transform:none}.mask>span{transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+<div class="nav">
+  <div class="nav-title">Present Perfect (2)</div>
+  <div class="nav-score" id="scorePill">⭐ <span id="scoreDisplay">0</span> очков</div>
+</div>
+
+<div class="tabs-wrap">
+  <div class="tabs" id="tabsBar">
+    <button class="tab" data-sec="1"><span class="t-num">1</span>Just, already, yet</button>
+    <button class="tab" data-sec="2"><span class="t-num">2</span>For and since</button>
+    <button class="tab" data-sec="3"><span class="t-num">A</span>Упр. A</button>
+    <button class="tab" data-sec="4"><span class="t-num">B</span>Упр. B</button>
+    <button class="tab" data-sec="5"><span class="t-num">C</span>Упр. C</button>
+    <button class="tab" data-sec="6"><span class="t-num">D</span>Упр. D</button>
+  </div>
+</div>
+
+<div class="hero" id="heroSection">
+  <div class="hero-content">
+    <span class="hero-badge">Интерактивный урок · Present Perfect (2)</span>
+    <h1 id="heroTitle">Just · Already · Yet · <em>For · Since</em></h1>
+    <p class="subtitle">Маленькие слова — большие смыслы! Узнай, как они меняют Present Perfect.</p>
+    <img src="https://image.qwenlm.ai/public_source/a080118e-f518-4d52-81bd-9624f37e7233/1cca67a67-398b-4361-839a-3290b4ede476.png" alt="Vicky и Rachel у концертного зала" class="hero-img">
+    <div class="hero-stats">
+      <span class="stat-chip">📚 <b>2</b> раздела теории</span>
+      <span class="stat-chip">🎮 <b>2</b> игры</span>
+      <span class="stat-chip">📝 <b>4</b> упражнения</span>
+      <span class="stat-chip">🏆 до <b>285</b> очков</span>
+    </div>
+    <button class="btn btn-start" onclick="startLesson()">🚀 Начать урок!</button>
+  </div>
+</div>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>just <em>✦</em> already <em></em> yet <em>✦</em> for <em>✦</em> since <em>✦</em> I've just come back <em>✦</em> Have you finished yet? <em>✦</em> for three days <em>✦</em> since Friday <em>✦</em>&nbsp;</span>
+  </div>
+</div>
+
+<!-- SECTION 1: Just, already, yet -->
+<div class="section" id="section1">
+  <div class="section-header">
+    <div class="section-number">1</div>
+    <h2 class="mask"><span>Just · Already · Yet</span></h2>
+    <p>Три маленьких слова, которые меняют всё!</p>
+  </div>
+
+  <img src="https://image.qwenlm.ai/public_source/a080118e-f518-4d52-81bd-9624f37e7233/1cca67a67-398b-4361-839a-3290b4ede476.png" alt="Vicky и Rachel у концертного зала" class="section-illustration rv">
+
+  <div class="theory-card tc-orange rv">
+    <h3>История Vicky и Rachel</h3>
+    <p>Vicky услышала о концерте <b>недавно</b>. Rachel говорит, что билеты <b>уже</b> проданы. Vicky надеялась, что Rachel <b>ещё не</b> купила билет... но увы!</p>
+    <div class="big-example">
+      <img src="https://image.qwenlm.ai/public_source/a080118e-f518-4d52-81bd-9624f37e7233/1cca67a67-398b-4361-839a-3290b4ede476.png" alt="концерт" class="ex-img">
+      <div class="ex-text">"I've <b class="green-b">just</b> heard about the concert. Have you bought a ticket <b class="purple-b">yet</b>?"<br>"We're <b class="orange-b">already</b> sold all the tickets."<span class="tr">— Я только что узнала о концерте. Ты уже купила билет? — Мы уже продали все билеты.</span></div>
+    </div>
+  </div>
+
+  <div class="theory-card tc-green rv">
+    <h3>Что значит каждое слово?</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px">
+      <span class="word-card just">just = только что</span>
+      <span class="word-card already">already = уже (раньше, чем ожидали)</span>
+      <span class="word-card yet">yet = ещё (в вопросах и отрицаниях)</span>
+    </div>
+    <p><b class="green-b">Just</b> означает «недавно, короткое время назад». Vicky <b>только что</b> услышала о концерте.</p>
+    <p><b class="orange-b">Already</b> означает «раньше, чем ожидали». Билеты продали <b>очень быстро</b>.</p>
+    <p><b class="purple-b">Yet</b> используем, когда <b>ждём что-то</b>. Vicky надеялась, что Rachel ещё не купила билет.</p>
+  </div>
+
+  <div class="theory-card tc-blue rv">
+    <h3>Где они стоят в предложении?</h3>
+    <div class="formula">
+      <span class="f-block f-just">just<small>перед V3</small></span>
+      <span class="f-block f-already">already<small>перед V3</small></span>
+      <span class="f-block f-yet">yet<small>в конце ❓/❌</small></span>
+    </div>
+    <div class="big-example">
+      <div class="ex-text" style="flex:1">We've <b class="green-b">just</b> come back from our holiday.<span class="tr">Мы только что вернулись из отпуска.</span></div>
+    </div>
+    <div class="big-example">
+      <div class="ex-text" style="flex:1">I've <b class="green-b">just</b> had an idea!<span class="tr">Мне только что пришла идея!</span></div>
+    </div>
+    <div class="big-example">
+      <div class="ex-text" style="flex:1">It isn't a very good party. Most people have <b class="orange-b">already</b> gone home.<span class="tr">Вечеринка не очень. Большинство уже ушло домой.</span></div>
+    </div>
+    <div class="big-example">
+      <div class="ex-text" style="flex:1">My brother has <b class="orange-b">already</b> crashed his new car.<span class="tr">Мой брат уже разбил новую машину.</span></div>
+    </div>
+    <div class="big-example">
+      <div class="ex-text" style="flex:1">It's eleven o'clock and you haven't finished breakfast <b class="purple-b">yet</b>.<span class="tr">11 часов, а ты ещё не позавтракал.</span></div>
+    </div>
+    <div class="big-example">
+      <div class="ex-text" style="flex:1">Has your course started <b class="purple-b">yet</b>?<span class="tr">Твой курс уже начался?</span></div>
+    </div>
+  </div>
+
+  <div class="game-card rv">
+    <h3>Игра: Just, Already или Yet?</h3>
+    <p class="g-instr">Прочитай предложение и выбери правильное слово. +5 очков!</p>
+    <div class="hh-word" id="jjWord">I've _____ finished my homework.</div>
+    <div class="hh-btns">
+      <button class="btn btn-just" onclick="jjAnswer('just')">JUST</button>
+      <button class="btn btn-already" onclick="jjAnswer('already')">ALREADY</button>
+      <button class="btn btn-yet" onclick="jjAnswer('yet')">YET</button>
+    </div>
+    <div class="g-status" id="jjStatus">Раунд 1 / 8</div>
+  </div>
+
+  <div class="center"><button class="btn btn-next" onclick="goToSection(2)">Дальше →</button></div>
+</div>
+
+<!-- SECTION 2: For and since -->
+<div class="section" id="section2">
+  <div class="section-header">
+    <div class="section-number">2</div>
+    <h2 class="mask"><span>For · Since</span></h2>
+    <p>Как долго? И с какого момента?</p>
+  </div>
+
+  <img src="https://image.qwenlm.ai/public_source/a080118e-f518-4d52-81bd-9624f37e7233/1675c2d7b-5edb-4008-a2f2-68e62f57704a.png" alt="For and since timeline" class="section-illustration rv">
+
+  <div class="theory-card tc-blue rv">
+    <h3>For и Since — в чём разница?</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px">
+      <span class="word-card for">for = в течение (сколько времени)</span>
+      <span class="word-card since">since = с (какого момента)</span>
+    </div>
+    <p><b class="blue-b">For</b> отвечает на вопрос «сколько времени?»: <b>for three days</b>, <b>for five years</b>, <b>for a week</b>.</p>
+    <p><b class="purple-b">Since</b> отвечает на вопрос «с какого момента?»: <b>since Friday</b>, <b>since 2010</b>, <b>since I was a child</b>.</p>
+  </div>
+
+  <div class="timeline rv">
+    <h3 style="font-family:var(--disp);font-weight:900;font-size:1.5rem;text-align:center;margin-bottom:10px">Временная шкала</h3>
+    <div class="timeline-line">
+      <div class="timeline-point for-p" style="left:30%"><div class="dot"></div>for 3 days</div>
+      <div class="timeline-point since-p" style="left:70%"><div class="dot"></div>since Friday</div>
+    </div>
+    <div class="timeline-labels">
+      <span>← ДЛИТЕЛЬНОСТЬ (for) →</span>
+      <span>← ТОЧКА СТАРТА (since) →</span>
+    </div>
+  </div>
+
+  <div class="theory-card tc-purple rv">
+    <h3>Примеры из жизни</h3>
+    <div class="big-example">
+      <div class="ex-text" style="flex:1">Vicky has only had that camera <b class="blue-b">for three days</b>.<span class="tr">У Вики эта камера всего три дня.</span></div>
+    </div>
+    <div class="big-example">
+      <div class="ex-text" style="flex:1">Those people have been at the hotel <b class="purple-b">since Friday</b>.<span class="tr">Те люди в отеле с пятницы.</span></div>
+    </div>
+    <div class="big-example">
+      <div class="ex-text" style="flex:1">I've felt really tired <b class="blue-b">for a whole week</b> now.<span class="tr">Я чувствую усталость целую неделю.</span></div>
+    </div>
+    <div class="big-example">
+      <div class="ex-text" style="flex:1">We've lived in Oxford <b class="purple-b">since 1992</b>.<span class="tr">Мы живём в Оксфорде с 1992 года.</span></div>
+    </div>
+  </div>
+
+  <div class="theory-card tc-coral rv">
+    <h3>How long...? — Как долго?</h3>
+    <p>Используем <b>How long</b> в вопросах, чтобы спросить о длительности:</p>
+    <div class="big-example">
+      <div class="ex-text" style="flex:1"><b class="blue-b">How long has</b> Vicky <b>had</b> that camera? — Since Thursday, I think.<span class="tr">Как долго у Вики эта камера? — Думаю, с четверга.</span></div>
+    </div>
+    <div class="big-example">
+      <div class="ex-text" style="flex:1"><b class="blue-b">How long have</b> Trevor and Laura <b>been</b> married? — Oh, for about three years.<span class="tr">Как долго Тревор и Лора женаты? — О, около трёх лет.</span></div>
+    </div>
+  </div>
+
+  <div class="theory-card tc-green rv">
+    <h3>Когда что-то ПРЕКРАТИЛОСЬ</h3>
+    <p>Также используем <b>for</b> и <b>since</b>, когда действие <b>перестало происходить</b>:</p>
+    <div class="big-example">
+      <div class="ex-text" style="flex:1">I <b>haven't seen</b> Rachel <b class="blue-b">for ages</b>.<span class="tr">Я не видела Рэйчел целую вечность.</span></div>
+    </div>
+    <div class="big-example">
+      <div class="ex-text" style="flex:1">She <b>hasn't visited</b> us <b class="purple-b">since July</b>.<span class="tr">Она не навещала нас с июля.</span></div>
+    </div>
+  </div>
+
+  <div class="game-card rv">
+    <h3>Игра: For или Since?</h3>
+    <p class="g-instr">Выбери правильное слово для каждого выражения. +5 очков!</p>
+    <div class="hh-word" id="fsWord">_____ three days</div>
+    <div class="hh-btns">
+      <button class="btn btn-for" onclick="fsAnswer('for')">FOR</button>
+      <button class="btn btn-since" onclick="fsAnswer('since')">SINCE</button>
+    </div>
+    <div class="g-status" id="fsStatus">Раунд 1 / 10</div>
+  </div>
+
+  <div class="center"><button class="btn btn-next" onclick="goToSection(3)">К упражнениям →</button></div>
+</div>
+
+<!-- SECTION 3: EX A -->
+<div class="section" id="section3">
+  <div class="section-header">
+    <div class="section-number">A</div>
+    <h2 class="mask"><span>Упражнение A: Just</span></h2>
+    <p>Напиши ответы с Present Perfect и just</p>
+  </div>
+
+  <img src="https://image.qwenlm.ai/public_source/a080118e-f518-4d52-81bd-9624f37e7233/1f76a2272-6fb4-40d1-890e-647635091004.png" alt="уборка, кофе, шоколад, ответы, телефон" class="section-illustration rv">
+
+  <div class="exercise-card rv">
+    <h3>Напиши ответы с just</h3>
+    <div class="ex-inner">
+      <p class="ex-instr">Используй глаголы: <b>checked, eaten, made, remembered, rung, tidied</b>. Пример: We must find out the address. — It's all right, <b class="ok">I've just remembered it.</b></p>
+      <div class="sentence-exercise" id="exA1"><b>1.</b> The children's room looks neat. — Yes, they've <input type="text" class="blank-input" id="exA1in" style="width:280px" autocomplete="off"></div>
+      <div class="sentence-exercise" id="exA2"><b>2.</b> Is Daniel making some coffee? — It's ready. <input type="text" class="blank-input" id="exA2in" style="width:280px" autocomplete="off"></div>
+      <div class="sentence-exercise" id="exA3"><b>3.</b> What happened to that chocolate? — Sorry, <input type="text" class="blank-input" id="exA3in" style="width:280px" autocomplete="off"></div>
+      <div class="sentence-exercise" id="exA4"><b>4.</b> Has Rachel got all the answers right? — Yes, <input type="text" class="blank-input" id="exA4in" style="width:280px" autocomplete="off"></div>
+      <div class="sentence-exercise" id="exA5"><b>5.</b> Have you told your sister? — Yes, I've <input type="text" class="blank-input" id="exA5in" style="width:280px" autocomplete="off"></div>
+    </div>
+    <button class="btn btn-check" onclick="checkA()">Проверить</button>
+    <div class="feedback" id="feedbackA"></div>
+  </div>
+
+  <div class="center"><button class="btn btn-next" onclick="goToSection(4)">Дальше →</button></div>
+</div>
+
+<!-- SECTION 4: EX B -->
+<div class="section" id="section4">
+  <div class="section-header">
+    <div class="section-number">B</div>
+    <h2 class="mask"><span>Упражнение B: Диалог Vicky и Rachel</span></h2>
+    <p>Заполни диалог с just, already и yet</p>
+  </div>
+
+  <img src="https://image.qwenlm.ai/public_source/a080118e-f518-4d52-81bd-9624f37e7233/123563a40-89f6-41d3-9158-7c61c819736d.png" alt="Vicky и Rachel разговаривают" class="section-illustration rv">
+
+  <div class="exercise-card rv">
+    <h3>Диалог: Vicky и Rachel</h3>
+    <div class="chat">
+      <div class="bubble vicky"><span class="who">VICKY</span><b class="ok">You haven't done your project yet</b> (you / not do / your project / yet), I suppose.</div>
+      <div class="bubble rachel"><span class="who">RACHEL</span>No, I haven't. (1) <input type="text" class="blank-input" id="exB1in" autocomplete="off"> (I / not / start / it / yet).</div>
+      <div class="bubble vicky"><span class="who">VICKY</span>(2) <input type="text" class="blank-input" id="exB2in" autocomplete="off"> (I / just / see / Andrew), and he says (3) <input type="text" class="blank-input" id="exB3in" autocomplete="off"> (he / already / do) about half of it.</div>
+      <div class="bubble rachel"><span class="who">RACHEL</span>Well, he works too hard.</div>
+      <div class="bubble vicky"><span class="who">VICKY</span>(4) <input type="text" class="blank-input" id="exB4in" autocomplete="off"> (I / not / finish / my plan / yet).</div>
+      <div class="bubble rachel"><span class="who">RACHEL</span>(5) <input type="text" class="blank-input" id="exB5in" autocomplete="off"> (you / already / begin) to worry about it, haven't you? Take it easy. There's plenty of time.</div>
+      <div class="bubble vicky"><span class="who">VICKY</span>(6) <input type="text" class="blank-input" id="exB6in" autocomplete="off"> (we / already / spend) too long thinking about it. (7) <input type="text" class="blank-input" id="exB7in" autocomplete="off"> (I / not / do / any real work / yet) and (8) <input type="text" class="blank-input" id="exB8in" autocomplete="off"> (I / just / realize) that there are only four weeks to the end of term.</div>
+      <div class="bubble rachel"><span class="who">RACHEL</span>OK. (9) <input type="text" class="blank-input" id="exB9in" autocomplete="off"> (I / just / decide) to start next week. Well, maybe.</div>
+    </div>
+    <button class="btn btn-check" onclick="checkB()">Проверить</button>
+    <div class="feedback" id="feedbackB"></div>
+  </div>
+
+  <div class="center"><button class="btn btn-next" onclick="goToSection(5)">Дальше →</button></div>
+</div>
+
+<!-- SECTION 5: EX C -->
+<div class="section" id="section5">
+  <div class="section-header">
+    <div class="section-number">C</div>
+    <h2 class="mask"><span>Упражнение C: Andrew — трудяга</span></h2>
+    <p>Напиши предложения с Present Perfect и for/since</p>
+  </div>
+
+  <img src="https://image.qwenlm.ai/public_source/a080118e-f518-4d52-81bd-9624f37e7233/1c7014afc-81da-4c0e-aa08-83c213d6e78f.png" alt="Andrew за компьютером в полночь" class="section-illustration rv">
+
+  <div class="exercise-card rv">
+    <h3>Andrew — очень трудолюбивый студент</h3>
+    <div class="ex-inner">
+      <p class="ex-instr">Полночь, а он всё ещё работает за компьютером. Напиши предложения. Пример: be / at his computer / six hours → <b class="ok">He's been at his computer for six hours.</b></p>
+      <div class="sentence-exercise" id="exC1"><b>1.</b> not / have / any fun / a long time → <input type="text" class="blank-input" id="exC1in" style="width:340px" autocomplete="off"></div>
+      <div class="sentence-exercise" id="exC2"><b>2.</b> have / a cold / a week → <input type="text" class="blank-input" id="exC2in" style="width:340px" autocomplete="off"></div>
+      <div class="sentence-exercise" id="exC3"><b>3.</b> not / see / his friends / ages → <input type="text" class="blank-input" id="exC3in" style="width:340px" autocomplete="off"></div>
+      <div class="sentence-exercise" id="exC4"><b>4.</b> not / do / any sport / last year → <input type="text" class="blank-input" id="exC4in" style="width:340px" autocomplete="off"></div>
+      <div class="sentence-exercise" id="exC5"><b>5.</b> be / busy with his studies / months → <input type="text" class="blank-input" id="exC5in" style="width:340px" autocomplete="off"></div>
+    </div>
+    <button class="btn btn-check" onclick="checkC()">Проверить</button>
+    <div class="feedback" id="feedbackC"></div>
+  </div>
+
+  <div class="center"><button class="btn btn-next" onclick="goToSection(6)">Дальше →</button></div>
+</div>
+
+<!-- SECTION 6: EX D -->
+<div class="section" id="section6">
+  <div class="section-header">
+    <div class="section-number">D</div>
+    <h2 class="mask"><span>Упражнение D: For или Since?</span></h2>
+    <p>Дополни предложения</p>
+  </div>
+
+  <img src="https://image.qwenlm.ai/public_source/a080118e-f518-4d52-81bd-9624f37e7233/18229092d-1edb-4bba-9354-a80543da3999.png" alt="машина, душ, друзья, барбекю" class="section-illustration rv">
+
+  <div class="exercise-card rv">
+    <h3>Дополни предложения с for или since</h3>
+    <div class="ex-inner">
+      <p class="ex-instr">Примеры: You ought to wash the car. You haven't washed it <b class="ok">for</b> ages. · I'd better have a shower. I haven't had one <b class="ok">since</b> Thursday.</p>
+      <div class="sentence-exercise" id="exD1"><b>1.</b> I think I'll ring my girlfriend. I haven't <input type="text" class="blank-input" id="exD1in" style="width:120px" autocomplete="off"> the weekend.</div>
+      <div class="sentence-exercise" id="exD2"><b>2.</b> We're going to see some old friends. We haven't <input type="text" class="blank-input" id="exD2in" style="width:120px" autocomplete="off"> five years.</div>
+      <div class="sentence-exercise" id="exD3"><b>3.</b> Let's watch a video, shall we? We haven't <input type="text" class="blank-input" id="exD3in" style="width:120px" autocomplete="off"> quite a while.</div>
+      <div class="sentence-exercise" id="exD4"><b>4.</b> We could have a barbecue. We haven't <input type="text" class="blank-input" id="exD4in" style="width:120px" autocomplete="off"> last summer.</div>
+      <div class="sentence-exercise" id="exD5"><b>5.</b> Shall we play tennis? We haven't <input type="text" class="blank-input" id="exD5in" style="width:120px" autocomplete="off"> our holiday.</div>
+    </div>
+    <button class="btn btn-check" onclick="checkD()">Проверить</button>
+    <div class="feedback" id="feedbackD"></div>
+  </div>
+
+  <div class="center"><button class="btn btn-next" onclick="showResults()">Результаты →</button></div>
+</div>
+
+<!-- RESULTS -->
+<div class="section" id="sectionResults">
+  <div class="section-header">
+    <h2 class="mask" style="font-family:var(--disp);font-weight:900;font-size:clamp(2.2rem,5vw,3.2rem)"><span>Урок пройден!</span></h2>
+    <p>Present Perfect (2) — just, already, yet; for and since</p>
+  </div>
+  <div class="results-card rv">
+    <div class="results-emoji" id="resultsEmoji"></div>
+    <h2 id="resultsTitle">Отличная работа!</h2>
+    <div class="results-score" id="resultsScore">0 очков</div>
+    <div class="results-stars" id="resultsStars"></div>
+    <div class="results-details" id="resultsDetails">Ты отлично справился!</div>
+    <button class="btn btn-restart" onclick="restartLesson()">Пройти ещё раз</button>
+  </div>
+</div>
+
+<footer>Сделано с любовью для изучения английского · <b>Present Perfect (2)</b> · just, already, yet; for and since!</footer>
+
+<script>
+let score = 0, currentSection = 0;
+const TOTAL = 6, MAX_SCORE = 285;
+const awarded = {A:false, B:false, C:false, D:false};
+const visited = new Set();
+const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function updateProgress(){
+  document.getElementById('progressFill').style.width = (currentSection / TOTAL) * 100 + '%';
+  document.querySelectorAll('.tab').forEach(t=>{
+    const sec = parseInt(t.dataset.sec);
+    t.classList.toggle('on', sec === currentSection);
+    t.classList.toggle('done', visited.has(sec) && sec !== currentSection);
+  });
+}
+function addScore(n){
+  score += n;
+  document.getElementById('scoreDisplay').textContent = score;
+  const pill = document.getElementById('scorePill');
+  pill.classList.remove('pop'); void pill.offsetWidth; pill.classList.add('pop');
+}
+function startLesson(){ document.getElementById('heroSection').style.display = 'none'; showSection(1); }
+function showSection(n){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  const el = document.getElementById('section' + n);
+  if(el) el.classList.add('active');
+  currentSection = (typeof n === 'number') ? n : TOTAL;
+  visited.add(currentSection);
+  updateProgress(); observeReveals(el);
+  window.scrollTo({top:0, behavior: RM ? 'auto' : 'smooth'});
+}
+function goToSection(n){ if(!visited.has(n)) addScore(10); showSection(n); }
+function normalize(s){ return String(s).trim().toLowerCase().replace(/[.,!?;:'']/g,'').replace(/\s+/g,' '); }
+function markRow(el, ok){
+  const parent = el.closest('.sentence-exercise') || el.closest('.bubble');
+  if(parent){ parent.classList.remove('correct','wrong'); parent.classList.add(ok?'correct':'wrong'); }
+  el.classList.remove('correct-input','wrong-input');
+  el.classList.add(ok?'correct-input':'wrong-input');
+}
+function showFeedback(id, correct, total, hint){
+  const fb = document.getElementById(id);
+  if(correct === total){ fb.className='feedback show success'; fb.innerHTML='Отлично! Все ' + total + ' — верно!'; }
+  else { fb.className='feedback show info'; fb.innerHTML='Верно: <b>' + correct + ' / ' + total + '</b>. ' + hint; }
+}
+function shuffle(arr){ const a = arr.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click', ()=>{
+    const sec = parseInt(t.dataset.sec);
+    if(!visited.has(sec)) addScore(5);
+    showSection(sec);
+  });
+});
+
+(function(){
+  if(RM) return;
+  const el = document.getElementById('heroTitle');
+  const html = el.innerHTML;
+  const text = el.textContent;
+  const glyphs = 'JUSTALREADYFORSINCE';
+  let frame = 0;
+  const timer = setInterval(()=>{
+    frame++;
+    const resolved = Math.floor(frame / 2.5);
+    let out = '';
+    for(let i=0;i<text.length;i++){
+      const ch = text[i];
+      if(ch === ' '){ out += ' '; continue; }
+      out += (i < resolved) ? ch : glyphs[Math.floor(Math.random()*glyphs.length)];
+    }
+    el.textContent = out;
+    if(resolved >= text.length){ clearInterval(timer); el.innerHTML = html; }
+  }, 40);
+})();
+
+const io = ('IntersectionObserver' in window) ? new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+},{threshold:.12}) : null;
+function observeReveals(scope){
+  (scope || document).querySelectorAll('.rv, .section-header').forEach(el=>{
+    if(io) io.observe(el); else el.classList.add('in');
+  });
+}
+observeReveals(document);
+
+/* GAME 1: just/already/yet */
+const jjRounds = [
+  {q:"I've _____ finished my homework.", a:'just'},
+  {q:"She's _____ left the office.", a:'just'},
+  {q:"They've _____ eaten all the cake!", a:'already'},
+  {q:"Have you done your homework _____?", a:'yet'},
+  {q:"He's _____ bought a new car.", a:'already'},
+  {q:"I haven't seen her _____.", a:'yet'},
+  {q:"We've _____ arrived at the hotel.", a:'just'},
+  {q:"Has the film started _____?", a:'yet'}
+];
+let jjIdx = 0, jjLock = false;
+function jjAnswer(v){
+  if(jjLock || jjIdx >= jjRounds.length) return;
+  jjLock = true;
+  const word = document.getElementById('jjWord');
+  const ok = v === jjRounds[jjIdx].a;
+  word.classList.add(ok ? 'good' : 'bad');
+  if(ok) addScore(5);
+  setTimeout(()=>{
+    word.classList.remove('good','bad');
+    jjIdx++;
+    if(jjIdx >= jjRounds.length){
+      word.textContent = 'Готово!';
+      document.getElementById('jjStatus').textContent = 'Игра окончена! Отличная работа!';
+    } else {
+      word.textContent = jjRounds[jjIdx].q;
+      document.getElementById('jjStatus').textContent = 'Раунд ' + (jjIdx+1) + ' / 8';
+    }
+    jjLock = false;
+  }, RM ? 50 : 450);
+}
+
+/* GAME 2: for/since */
+const fsRounds = [
+  {q:'_____ three days', a:'for'},
+  {q:'_____ Friday', a:'since'},
+  {q:'_____ five years', a:'for'},
+  {q:'_____ 2010', a:'since'},
+  {q:'_____ a week', a:'for'},
+  {q:'_____ I was a child', a:'since'},
+  {q:'_____ ages', a:'for'},
+  {q:'_____ last summer', a:'since'},
+  {q:'_____ two hours', a:'for'},
+  {q:'_____ yesterday', a:'since'}
+];
+let fsIdx = 0, fsLock = false;
+function fsAnswer(v){
+  if(fsLock || fsIdx >= fsRounds.length) return;
+  fsLock = true;
+  const word = document.getElementById('fsWord');
+  const ok = v === fsRounds[fsIdx].a;
+  word.classList.add(ok ? 'good' : 'bad');
+  if(ok) addScore(5);
+  setTimeout(()=>{
+    word.classList.remove('good','bad');
+    fsIdx++;
+    if(fsIdx >= fsRounds.length){
+      word.textContent = 'Готово!';
+      document.getElementById('fsStatus').textContent = 'Игра окончена! Отличная работа!';
+    } else {
+      word.textContent = fsRounds[fsIdx].q;
+      document.getElementById('fsStatus').textContent = 'Раунд ' + (fsIdx+1) + ' / 10';
+    }
+    fsLock = false;
+  }, RM ? 50 : 450);
+}
+
+/* EXERCISE A */
+const ansA = {
+  exA1in:['just tidied it','just tidied up'],
+  exA2in:['he has just made some','hes just made some','he just made some'],
+  exA3in:['ive just eaten it','i have just eaten it','i just ate it','ive just eaten the chocolate'],
+  exA4in:['shes just checked them','she has just checked them','she just checked them'],
+  exA5in:['just rung her','just rung','just called her','just told her']
+};
+function checkA(){
+  let c = 0, t = Object.keys(ansA).length;
+  for(const k in ansA){
+    const inp = document.getElementById(k);
+    const ok = ansA[k].some(v => normalize(v) === normalize(inp.value));
+    markRow(inp, ok); if(ok) c++;
+  }
+  if(!awarded.A){ addScore(c*5); awarded.A = true; }
+  showFeedback('feedbackA', c, t, 'Подсказка: have/has + just + V3. Глаголы: tidied, made, eaten, checked, rung.');
+}
+
+/* EXERCISE B */
+const ansB = {
+  exB1in:['i havent started it yet','i have not started it yet','ive not started it yet'],
+  exB2in:['ive just seen andrew','i have just seen andrew','i just saw andrew'],
+  exB3in:['hes already done','he has already done','he already did'],
+  exB4in:['i havent finished my plan yet','i have not finished my plan yet','ive not finished my plan yet'],
+  exB5in:['youve already begun','you have already begun','you already began','youve already started','you have already started'],
+  exB6in:['weve already spent','we have already spent','we already spent'],
+  exB7in:['i havent done any real work yet','i have not done any real work yet','ive not done any real work yet'],
+  exB8in:['ive just realized','i have just realized','i just realized'],
+  exB9in:['ive just decided','i have just decided','i just decided']
+};
+function checkB(){
+  let c = 0, t = Object.keys(ansB).length;
+  for(const k in ansB){
+    const inp = document.getElementById(k);
+    const ok = ansB[k].some(v => normalize(v) === normalize(inp.value));
+    markRow(inp, ok); if(ok) c++;
+  }
+  if(!awarded.B){ addScore(c*5); awarded.B = true; }
+  showFeedback('feedbackB', c, t, 'Помни: just/already перед V3, yet в конце отрицаний и вопросов.');
+}
+
+/* EXERCISE C */
+const ansC = {
+  exC1in:['hes not had any fun for a long time','he has not had any fun for a long time','he hasnt had any fun for a long time','hes had no fun for a long time'],
+  exC2in:['hes had a cold for a week','he has had a cold for a week','hes had a cold for a week'],
+  exC3in:['hes not seen his friends for ages','he has not seen his friends for ages','he hasnt seen his friends for ages'],
+  exC4in:['hes not done any sport since last year','he has not done any sport since last year','he hasnt done any sport since last year'],
+  exC5in:['hes been busy with his studies for months','he has been busy with his studies for months','hes been busy with his studies for months']
+};
+function checkC(){
+  let c = 0, t = Object.keys(ansC).length;
+  for(const k in ansC){
+    const inp = document.getElementById(k);
+    const ok = ansC[k].some(v => normalize(v) === normalize(inp.value));
+    markRow(inp, ok); if(ok) c++;
+  }
+  if(!awarded.C){ addScore(c*5); awarded.C = true; }
+  showFeedback('feedbackC', c, t, 'for + период времени (a week, ages, months). since + точка старта (last year).');
+}
+
+/* EXERCISE D */
+const ansD = {
+  exD1in:['since'],
+  exD2in:['for'],
+  exD3in:['for'],
+  exD4in:['since'],
+  exD5in:['since']
+};
+function checkD(){
+  let c = 0, t = Object.keys(ansD).length;
+  for(const k in ansD){
+    const inp = document.getElementById(k);
+    const ok = ansD[k].some(v => normalize(v) === normalize(inp.value));
+    markRow(inp, ok); if(ok) c++;
+  }
+  if(!awarded.D){ addScore(c*5); awarded.D = true; }
+  showFeedback('feedbackD', c, t, 'for + период (five years, quite a while). since + момент (the weekend, last summer, our holiday).');
+}
+
+function showResults(){
+  if(!visited.has(7)) addScore(10);
+  visited.add(7);
+  showSection('Results');
+  const pct = Math.min(score / MAX_SCORE, 1);
+  document.getElementById('resultsScore').textContent = score + ' очков';
+  const e = document.getElementById('resultsEmoji'), t = document.getElementById('resultsTitle'),
+        s = document.getElementById('resultsStars'), d = document.getElementById('resultsDetails');
+  if(pct >= .9){ e.textContent=''; t.textContent='Великолепно!'; s.textContent=''; d.textContent='Ты полностью освоил just, already, yet, for и since!'; }
+  else if(pct >= .7){ e.textContent=''; t.textContent='Отличная работа!'; s.textContent=''; d.textContent='Ты отлично понимаешь Present Perfect (2)!'; }
+  else if(pct >= .5){ e.textContent=''; t.textContent='Хорошо!'; s.textContent=''; d.textContent='Неплохо! Повтори теорию и попробуй ещё раз.'; }
+  else { e.textContent=''; t.textContent='Продолжай!'; s.textContent=''; d.textContent='Вернись к разделам 1–2 и попробуй снова!'; }
+  if(pct >= .7 && !RM) launchConfetti();
+}
+function launchConfetti(){
+  const colors = ['#2D9CDB','#FF7AB6','#FFC93C','#27AE60','#9B51E0','#FF6B6B','#F2994A'];
+  for(let i=0;i<90;i++){
+    const p = document.createElement('div');
+    p.className = 'confetti-piece';
+    p.style.left = Math.random()*100 + 'vw';
+    p.style.background = colors[Math.floor(Math.random()*colors.length)];
+    p.style.animationDuration = (2.2 + Math.random()*2) + 's';
+    p.style.animationDelay = (Math.random()*0.8) + 's';
+    p.style.borderRadius = Math.random() > .5 ? '50%' : '3px';
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(), 5200);
+  }
+}
+
+function restartLesson(){
+  score = 0;
+  document.getElementById('scoreDisplay').textContent = '0';
+  for(const k in awarded) awarded[k] = false;
+  visited.clear();
+  jjIdx = 0; jjLock = false; fsIdx = 0; fsLock = false;
+  document.getElementById('jjWord').textContent = "I've _____ finished my homework.";
+  document.getElementById('jjStatus').textContent = 'Раунд 1 / 8';
+  document.getElementById('fsWord').textContent = '_____ three days';
+  document.getElementById('fsStatus').textContent = 'Раунд 1 / 10';
+  document.querySelectorAll('.blank-input').forEach(el=>{ el.value=''; el.classList.remove('correct-input','wrong-input'); });
+  document.querySelectorAll('.sentence-exercise').forEach(el=>el.classList.remove('correct','wrong'));
+  document.querySelectorAll('.feedback').forEach(el=>{ el.className='feedback'; el.innerHTML=''; });
+  document.querySelectorAll('.flip').forEach(el=>el.classList.remove('flipped'));
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('heroSection').style.display = 'block';
+  currentSection = 0; updateProgress();
+  window.scrollTo({top:0, behavior: RM ? 'auto' : 'smooth'});
+}
+</script>
+</body>
+</html>
